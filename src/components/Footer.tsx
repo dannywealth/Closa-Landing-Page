@@ -80,7 +80,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
-            <Logo light />
+            <Logo tone="dark" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
               Closa connects people to nearby mechanics, towing, hospitals, pharmacies and essential services — wherever
               they are. Built in Nigeria, for Africa’s roads.
@@ -126,7 +126,7 @@ export default function Footer() {
         aria-hidden
         className="pointer-events-none -mb-[0.22em] text-center text-[27vw] leading-none font-extrabold tracking-[-0.06em] text-white/[.04] select-none"
       >
-        closa
+        Closa
       </p>
     </footer>
   );

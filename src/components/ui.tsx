@@ -109,18 +109,33 @@ export function TwoTone({
   );
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+/** Closa mark: two angled bars and a tab, traced from the brand logo. */
+export function LogoMark({ className = "", color = "#0050FE" }: { className?: string; color?: string }) {
   return (
-    <a href="#top" className="flex items-center gap-2" aria-label="Closa home">
-      <span className="relative grid size-9 place-items-center rounded-xl bg-brand-600 shadow-[inset_0_-3px_0_rgba(0,0,0,.15)]">
-        <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
-          <path d="M12 3a6.5 6.5 0 0 0-6.5 6.5C5.5 14.2 12 20 12 20s6.5-5.8 6.5-10.5A6.5 6.5 0 0 0 12 3Z" fill="#fff" />
-          <circle cx="12" cy="9.5" r="2.4" fill="#D9F45B" />
-        </svg>
-      </span>
-      <span className={`text-xl font-extrabold tracking-tight ${light ? "text-white" : "text-navy-900"}`}>
-        closa
-      </span>
+    <svg viewBox="0 0 294 212" className={className} aria-hidden fill={color}>
+      <g stroke={color} strokeWidth="14" strokeLinejoin="round">
+        <path d="M118 9H233L282 55H70Z" />
+        <path d="M70 157H282L233 203H118Z" />
+      </g>
+      <rect x="0" y="77" width="90" height="62" rx="15" />
+    </svg>
+  );
+}
+
+/**
+ * Logo with contrast-safe tones:
+ *  - "light": on white/light surfaces — brand blue mark, near-black wordmark.
+ *  - "dark":  on navy surfaces — brightened blue mark (≥4.5:1 on navy), white wordmark.
+ *  - "blue":  on brand-blue surfaces — all white.
+ */
+export function Logo({ tone = "light", size = "md" }: { tone?: "light" | "dark" | "blue"; size?: "md" | "lg" }) {
+  const mark = tone === "light" ? "#0050FE" : tone === "dark" ? "#4D8BFF" : "#FFFFFF";
+  const text = tone === "light" ? "text-[#0A0F1C]" : "text-white";
+  const lg = size === "lg";
+  return (
+    <a href="#top" className="flex items-center gap-2.5" aria-label="Closa home">
+      <LogoMark color={mark} className={lg ? "h-9 w-auto" : "h-[26px] w-auto"} />
+      <span className={`${lg ? "text-[34px]" : "text-[25px]"} leading-none font-extrabold tracking-[-0.045em] ${text}`}>Closa</span>
     </a>
   );
 }
