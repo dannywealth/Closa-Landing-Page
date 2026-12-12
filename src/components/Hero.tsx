@@ -1,7 +1,7 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { ArrowUpRight, ChevronDown, LocateFixed, Search, ShieldCheck, Star, Truck } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { CATEGORIES, byId, type CategoryId } from "../lib/categories";
 import { useFinder } from "../lib/finder";
 import { photo } from "../lib/images";
@@ -52,12 +52,12 @@ function HeroMap() {
 }
 
 /** Round photo pins floating over the map (positions in % of the map band). */
-const PHOTO_PINS: { id: CategoryId; x: string; y: string; cls?: string; delay?: string }[] = [
-  { id: "towing", x: "14%", y: "26%" },
-  { id: "hospital", x: "84%", y: "18%", delay: "1.2s" },
-  { id: "fuel", x: "70%", y: "56%", delay: "0.6s" },
-  { id: "ambulance", x: "30%", y: "62%", cls: "hidden sm:block", delay: "1.8s" },
-  { id: "tyre", x: "93%", y: "50%", cls: "hidden lg:block", delay: "2.4s" },
+const PHOTO_PINS: { id: CategoryId; x: string; y: string; depth: number; cls?: string; delay?: string }[] = [
+  { id: "towing", x: "14%", y: "26%", depth: 34 },
+  { id: "hospital", x: "84%", y: "18%", depth: 26, delay: "1.2s" },
+  { id: "fuel", x: "70%", y: "56%", depth: 40, delay: "0.6s" },
+  { id: "ambulance", x: "30%", y: "62%", depth: 22, cls: "hidden sm:block", delay: "1.8s" },
+  { id: "tyre", x: "93%", y: "50%", depth: 30, cls: "hidden lg:block", delay: "2.4s" },
 ];
 
 function PhotoPin({ id, delay }: { id: CategoryId; delay?: string }) {
@@ -188,7 +188,7 @@ function CenterCard() {
 export default function Hero() {
   return (
     <section id="top" className="px-3 pt-[84px] sm:px-5">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#2a63e8]">
+      <div data-parallax className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#2a63e8]">
         {/* Text on top */}
         <div className="relative z-20 px-5 pt-12 text-center sm:px-10 lg:pt-20">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 py-1 pr-3 pl-1 text-xs font-medium text-white ring-1 ring-white/25 backdrop-blur">
@@ -232,18 +232,22 @@ export default function Hero() {
                 className={`absolute -translate-x-1/2 -translate-y-1/2 ${p.cls ?? ""}`}
                 style={{ left: p.x, top: p.y }}
               >
-                <PhotoPin id={p.id} delay={p.delay} />
+                <div data-depth style={{ "--depth": p.depth } as CSSProperties}>
+                  <PhotoPin id={p.id} delay={p.delay} />
+                </div>
               </div>
             ))}
 
             {/* centre card, pointing at the user's dot */}
             <div className="absolute top-[18%] left-1/2 -translate-x-1/2">
-              <CenterCard />
-              <span className="mx-auto -mt-1.5 block size-3 rotate-45 bg-white" />
+              <div data-depth style={{ "--depth": 12 } as CSSProperties}>
+                <CenterCard />
+                <span className="mx-auto -mt-1.5 block size-3 rotate-45 bg-white" />
+              </div>
             </div>
 
             {/* left feature card */}
-            <div className="absolute bottom-8 left-6 hidden w-[230px] rounded-3xl bg-white/90 p-5 shadow-[0_20px_40px_-12px_rgba(7,18,38,.35)] backdrop-blur-md lg:block">
+            <div data-depth style={{ "--depth": 20 } as CSSProperties} className="absolute bottom-8 left-6 hidden w-[230px] rounded-3xl bg-white/90 p-5 shadow-[0_20px_40px_-12px_rgba(7,18,38,.35)] backdrop-blur-md lg:block">
               <span className="grid size-11 place-items-center rounded-xl bg-navy-900 text-lime-accent">
                 <ShieldCheck className="size-5" />
               </span>
@@ -254,7 +258,7 @@ export default function Hero() {
             </div>
 
             {/* right feature card */}
-            <div className="absolute right-6 bottom-8 hidden w-[260px] rounded-3xl bg-white/90 p-4 shadow-[0_20px_40px_-12px_rgba(7,18,38,.35)] backdrop-blur-md lg:block">
+            <div data-depth style={{ "--depth": 20 } as CSSProperties} className="absolute right-6 bottom-8 hidden w-[260px] rounded-3xl bg-white/90 p-4 shadow-[0_20px_40px_-12px_rgba(7,18,38,.35)] backdrop-blur-md lg:block">
               <div className="flex items-end justify-between">
                 <div>
                   <p className="text-[13px] font-bold text-navy-900">You</p>

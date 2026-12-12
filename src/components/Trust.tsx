@@ -51,7 +51,7 @@ export default function Trust() {
           {SLOTS.map((s, i) => (
             <figure
               key={i}
-              className={`flex flex-col justify-between rounded-3xl p-6 ${
+              className={`motion-card flex flex-col justify-between rounded-3xl p-6 ${
                 i === 1 ? "bg-brand-600 text-white" : "bg-canvas text-navy-900"
               }`}
             >
@@ -84,7 +84,7 @@ export default function Trust() {
           {COMMITMENTS.map((c) => {
             const Icon = c.icon;
             return (
-              <div key={c.title} className="rounded-3xl p-6 ring-1 ring-navy-900/8">
+              <div key={c.title} className="motion-card rounded-3xl p-6 ring-1 ring-navy-900/8">
                 <Icon className="size-6 text-brand-600" />
                 <h3 className="mt-4 font-bold text-navy-900">{c.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{c.text}</p>

@@ -14,6 +14,7 @@ import Services from "./components/Services";
 import Trust from "./components/Trust";
 import WhyChoose from "./components/WhyChoose";
 import { FinderProvider } from "./lib/finder";
+import { initMotion } from "./lib/motion";
 
 function App() {
   return (
@@ -49,3 +50,5 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
+
+initMotion();

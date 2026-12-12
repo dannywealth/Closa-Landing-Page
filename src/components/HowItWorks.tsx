@@ -105,7 +105,7 @@ export default function HowItWorks() {
       </div>
       <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((s, i) => (
-          <li key={s.title} className="rounded-3xl bg-white p-3 ring-1 ring-navy-900/5">
+          <li key={s.title} className="motion-card rounded-3xl bg-white p-3 ring-1 ring-navy-900/5">
             {s.art}
             <div className="p-3 pt-5">
               <span className="text-xs font-bold tracking-widest text-brand-600">STEP 0{i + 1}</span>

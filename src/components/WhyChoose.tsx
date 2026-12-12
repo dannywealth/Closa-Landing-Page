@@ -36,7 +36,7 @@ export default function WhyChoose() {
         <TwoTone className="mx-auto mt-5 max-w-3xl" muted="Built for the moments" strong="you hope never happen." />
       </div>
       <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <div className="sky-bg relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl p-7 text-white md:row-span-2">
+        <div className="motion-card sky-bg relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl p-7 text-white md:row-span-2">
           <span className="grid size-14 place-items-center rounded-2xl bg-white text-brand-600">
             <FirstIcon className="size-7" />
           </span>
@@ -52,7 +52,7 @@ export default function WhyChoose() {
           return (
             <div
               key={it.title}
-              className="group rounded-3xl bg-white p-6 ring-1 ring-navy-900/5 transition hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(11,27,51,.08)]"
+              className="motion-card group rounded-3xl bg-white p-6 ring-1 ring-navy-900/5"
             >
               <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-lime-accent group-hover:text-navy-900">
                 <Icon className="size-5.5" />

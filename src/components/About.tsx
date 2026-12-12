@@ -61,7 +61,7 @@ export default function About() {
 
       <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr]">
         {/* image card */}
-        <div className="relative min-h-[320px] overflow-hidden rounded-3xl bg-brand-600 lg:row-span-2">
+        <div className="motion-card relative min-h-[320px] overflow-hidden rounded-3xl bg-brand-600 lg:row-span-2">
           <img
             src={photo("photo-1625047509248-ec889cbff17f", 1000)}
             alt="Mechanic inspecting a car engine"
@@ -77,7 +77,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-3xl bg-white p-6 ring-1 ring-navy-900/5">
+        <div className="motion-card flex flex-col justify-between rounded-3xl bg-white p-6 ring-1 ring-navy-900/5">
           <p className="text-sm font-medium text-muted">Built around one journey</p>
           <div>
             <p className="mt-6 text-2xl leading-snug font-bold tracking-tight text-navy-900">
@@ -89,7 +89,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-3xl bg-lime-accent p-6">
+        <div className="motion-card flex flex-col justify-between rounded-3xl bg-lime-accent p-6">
           <p className="text-sm font-semibold text-navy-900/70">Search anytime</p>
           <div>
             <p className="mt-6 flex items-end gap-2 text-5xl font-bold tracking-tight text-navy-900">
@@ -101,7 +101,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-6 rounded-3xl bg-navy-900 p-6 text-white md:col-span-2">
+        <div className="motion-card flex items-center justify-between gap-6 rounded-3xl bg-navy-900 p-6 text-white md:col-span-2">
           <div>
             <p className="text-sm text-white/60">Privacy by default</p>
             <p className="mt-2 max-w-md text-xl leading-snug font-semibold">

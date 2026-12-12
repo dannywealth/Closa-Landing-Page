@@ -24,7 +24,7 @@ export default function Services() {
             return (
               <article
                 key={s.id}
-                className="group relative flex h-[420px] flex-col overflow-hidden rounded-[26px] bg-brand-100 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(11,27,51,.16)]"
+                className="motion-card group relative flex h-[420px] flex-col overflow-hidden rounded-[26px] bg-brand-100"
               >
                 <img
                   src={s.image}

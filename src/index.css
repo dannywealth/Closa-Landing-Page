@@ -83,3 +83,39 @@ body {
 .closa-pin { background: none; border: none; }
 .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 12px 30px rgba(11,27,51,.18); }
 .leaflet-popup-content { margin: 12px 14px; font-size: 13px; }
+
+/* ---------- Motion (see src/lib/motion.ts) ---------- */
+.motion-on .motion-card {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms),
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 90ms),
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.45s ease;
+}
+.motion-on .motion-card.is-in { opacity: 1; translate: 0 0; }
+.motion-card {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+}
+.motion-card.is-hover { --lift: -6px; box-shadow: 0 28px 50px -22px rgba(11, 27, 51, 0.35); }
+.motion-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 45%);
+  z-index: 5;
+}
+.motion-card.is-hover::after { opacity: 1; }
+[data-depth] {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translate3d(calc(var(--px, 0) * var(--depth) * 1px), calc(var(--py, 0) * var(--depth) * 1px), 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-card, [data-depth] { transform: none !important; }
+}
